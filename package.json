@@ -1,0 +1,9 @@
+
+{
+  "scripts": {
+    "dev": "concurrently -k \"cd backend && venv\\Scripts\\python.exe -m fastapi dev app/main.py\" \"cd frontend && npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
