@@ -38,16 +38,17 @@ def register(data: RegisterIn, db=Depends(get_db)):
 
         hashed_password = hash_password(data.password)
 
+    
+        
         cursor.execute(
             """
-            INSERT INTO users (name, email, password, phone, role)
-            VALUES (%s, %s, %s, %s, %s)
+            INSERT INTO users (name, email, password, role)
+            VALUES (%s, %s, %s, %s)
             """,
             (
                 data.name,
                 data.email,
                 hashed_password,
-                data.phone,
                 data.role
             )
         )
