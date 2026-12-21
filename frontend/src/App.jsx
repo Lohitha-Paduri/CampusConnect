@@ -66,18 +66,18 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     if (!token) { setChecking(false); return; }
     api.get('/auth/me')
       .then(({ data }) => setUser(data?.user || data))
-      .catch(() => { localStorage.removeItem('token'); setUser(null); })
+      .catch(() => { sessionStorage.removeItem('token'); setUser(null); })
       .finally(() => setChecking(false));
   }, []);
 
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const logout = () => {
-    localStorage.removeItem('token');
+    sessionStorage.removeItem('token');
     setUser(null);
     navigate('/login', { replace: true });
   };
@@ -246,7 +246,7 @@ function AuthPage({ mode, onAuth }) {
       if (mode === 'register') await api.post('/auth/register', form);
       const { data } = await api.post('/auth/login', { email: form.email, password: form.password });
       if (!data?.access_token) throw new Error('The login response did not contain an access token.');
-      localStorage.setItem('token', data.access_token);
+      sessionStorage.setItem('token', data.access_token);
       onAuth(data.user || { name: form.name, email: form.email, role: form.role });
     } catch (err) {
       setError(errorText(err, err.message || 'Unable to sign in. Check your details and API server.'));
